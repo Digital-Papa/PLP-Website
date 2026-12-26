@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People's Labour Party (PLP) of Papua New Guinea | Official Institutional Portal</title>
+  <meta name="description" content="Official digital presence of the People's Labour Party (PLP) of Papua New Guinea ahead of the 2027 National General Election. Institutional identity, leadership, historical policy themes, news, and public enquiries." />
+  <meta property="og:title" content="People's Labour Party (PLP) of Papua New Guinea" />
+  <meta property="og:description" content="Institutional portal for the People's Labour Party (PLP) of Papua New Guinea." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Merriweather for institutional headings & Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plp: {
+              green: '#0F4C28',
+              'green-light': '#135A30',
+              'green-dark': '#093119',
+              gold: '#D49A2A',
+              'gold-light': '#E0A82E',
+              'gold-pale': '#FAF3E3',
+              charcoal: '#1F2924',
+              surface: '#F4F6F5',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle institutional styling */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #1F2924;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Smooth accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 600px;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    /* Active nav underline */
+    .nav-link.active {
+      color: #0F4C28;
+      font-weight: 700;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background-color: #D49A2A;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-plp-charcoal">
+
+  <!-- Top Institutional Notice Bar -->
+  <div class="bg-plp-green-dark text-white/90 text-xs py-2 px-4 border-b border-plp-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <span class="tracking-wide">Official Institutional Portal Prototype &bull; People's Labour Party (PLP) of Papua New Guinea</span>
+      <span class="text-plp-gold-light font-medium">Review Draft Ahead of the 2027 National General Election</span>
+    </div>
+  </div>
+
+  <!-- 1. TOP INSTITUTIONAL HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Wordmark -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="PLP Home">
+          <!-- 
+            INLINE SVG REPRESENTATION OF THE SUPPLIED PLP LOGO
+            To swap in the supplied local PNG logo file, replace this <svg> with:
+            <img src="assets/images/plp-logo.png" alt="People's Labour Party Logo" class="h-12 w-auto object-contain" />
+          -->
+          <svg class="h-12 w-auto shrink-0" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PLP Logo Emblem">
+            <defs>
+              <linearGradient id="plpGrad" x1="20" y1="95" x2="95" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F4C28"/>
+                <stop offset="55%" stop-color="#1E6B38"/>
+                <stop offset="100%" stop-color="#E0A82E"/>
+              </linearGradient>
+            </defs>
+            <!-- Central wheat/leaf spine -->
+            <path d="M58 95 V50 C58 38 50 28 45 20 C52 24 58 30 60 37 C62 30 68 24 75 20 C70 28 62 38 62 50 V95 Z" fill="url(#plpGrad)"/>
+            <!-- Top crown leaves -->
+            <path d="M60 4 C54 14 55 24 60 31 C65 24 66 14 60 4 Z" fill="#E0A82E"/>
+            <path d="M40 16 C40 26 46 34 55 37 C54 27 48 19 40 16 Z" fill="url(#plpGrad)"/>
+            <path d="M80 16 C80 26 74 34 65 37 C66 27 72 19 80 16 Z" fill="#E0A82E"/>
+            <!-- Mid-tier stylized people/leaves (Left & Right) -->
+            <path d="M32 34 C30 47 38 58 53 64 V75 C39 67 27 55 26 34 C29 36 31 35 32 34 Z" fill="url(#plpGrad)"/>
+            <circle cx="43" cy="44" r="4.5" fill="#0F4C28"/>
+            <path d="M88 34 C90 47 82 58 67 64 V75 C81 67 93 55 94 34 C91 36 89 35 88 34 Z" fill="url(#plpGrad)"/>
+            <circle cx="77" cy="44" r="4.5" fill="#D49A2A"/>
+            <!-- Lower stylized people/stem base -->
+            <path d="M22 56 C20 71 31 82 48 88 V98 H54 V82 C40 77 29 68 28 56 Z" fill="#0F4C28"/>
+            <circle cx="38" cy="65" r="4" fill="#0F4C28"/>
+            <path d="M98 56 C100 71 89 82 72 88 V98 H66 V82 C80 77 91 68 92 56 Z" fill="url(#plpGrad)"/>
+            <circle cx="82" cy="65" r="4" fill="#1E6B38"/>
+            <!-- Bold PLP Wordmark -->
+            <text x="60" y="131" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="900" font-size="36" letter-spacing="1.5" fill="#0F4C28">PLP</text>
+          </svg>
+          <div class="hidden sm:block leading-tight">
+            <div class="font-serif font-bold text-plp-green text-base lg:text-lg tracking-tight group-hover:text-plp-green-light transition-colors">People's Labour Party</div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-plp-gold">Papua New Guinea</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (8 Pages) -->
+        <nav class="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Home</a>
+          <a href="#about" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">About PLP</a>
+          <a href="#leadership" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Leadership</a>
+          <a href="#policies" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Our Policies</a>
+          <a href="#news" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">News &amp; Updates</a>
+          <a href="#gallery" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Media Gallery</a>
+          <a href="#get-involved" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Get Involved</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-gray-700 hover:text-plp-green transition-colors">Contact</a>
+        </nav>
+
+        <!-- Header CTAs & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#policies" class="hidden md:inline-flex items-center px-3.5 py-2 text-xs font-semibold text-plp-green border border-plp-green/30 rounded-lg hover:bg-plp-surface transition-colors">
+            Explore Our Policies
+          </a>
+          <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 text-xs font-bold text-white bg-plp-green rounded-lg hover:bg-plp-green-light shadow-sm transition-colors">
+            Contact PLP
+          </a>
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-lg text-plp-charcoal hover:bg-plp-surface border border-gray-200 focus:outline-none focus:ring-2 focus:ring-plp-gold" aria-label="Toggle Menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-6 shadow-lg">
+      <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">About PLP</a>
+        <a href="#leadership" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Leadership</a>
+        <a href="#policies" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Our Policies</a>
+        <a href="#news" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">News &amp; Updates</a>
+        <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Media Gallery</a>
+        <a href="#get-involved" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Get Involved</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-plp-surface hover:text-plp-green">Contact</a>
+        <div class="pt-3 mt-2 border-t border-gray-100 flex flex-col gap-2">
+          <a href="#policies" class="w-full text-center px-4 py-2.5 text-sm font-semibold text-plp-green border border-plp-green rounded-lg hover:bg-plp-surface">Explore Our Policies</a>
+          <a href="#contact" class="w-full text-center px-4 py-2.5 text-sm font-bold text-white bg-plp-green rounded-lg hover:bg-plp-green-light">Contact PLP</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA (Multi-View SPA Router) -->
+  <main class="flex-grow">
+
+    <!-- ============================================================
+         VIEW 1: HOME
+         ============================================================ -->
+    <section id="view-home" class="page-view active">
+      
+      <!-- Hero Section -->
+      <div class="relative min-h-[580px] lg:min-h-[650px] flex items-center bg-plp-green-dark overflow-hidden">
+        <!-- Background Image: Authentic Papua New Guinea landscape -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Highlands_of_Papua_New_Guinea.jpg/1600px-Highlands_of_Papua_New_Guinea.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80'"
+          alt="Lush green highlands landscape of Papua New Guinea"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+        />
+        <!-- Dark institutional green overlay for legibility -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#093119]/95 via-[#0F4C28]/80 to-[#093119]/50"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-plp-gold/40 backdrop-blur-sm mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-plp-gold-light"></span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-plp-gold-light">Official Institutional Website &bull; PNG 2027</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] tracking-tight mb-6">
+              People's Labour Party<br/>
+              <span class="text-plp-gold-light font-normal text-2xl sm:text-4xl lg:text-5xl block mt-2">of Papua New Guinea</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-100 leading-relaxed max-w-2xl mb-10 font-normal">
+              Welcome to the official digital portal of the People's Labour Party (PLP). This platform serves as a central source of institutional information, party history, executive leadership profiles, provisional policy themes, and public enquiries ahead of the 2027 Papua New Guinea National General Election.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#about" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-plp-green-dark bg-plp-gold-light rounded-lg hover:bg-plp-gold shadow-lg transition-all">
+                About PLP
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="#policies" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-white/10 border border-white/40 rounded-lg hover:bg-white/20 backdrop-blur-sm transition-all">
+                Explore Our Policies
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Welcome & Institutional Identity Section -->
+      <div class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+              <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-3">Institutional Identity</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-plp-green mb-6 leading-snug">Committed to Transparency, Public Information &amp; Democratic Participation</h2>
+              <p class="text-gray-600 text-base leading-relaxed mb-4">
+                As a registered political party in Papua New Guinea, the People's Labour Party maintains this official portal to ensure citizens, members, researchers, and media representatives have clear access to verified institutional updates.
+              </p>
+              <p class="text-gray-600 text-base leading-relaxed mb-6">
+                Ahead of the 2027 National General Election, all policy platforms, executive appointments, and historical records published on this site are structured to reflect formal party approvals. Where official documentation is pending ratification by the National Executive, items are clearly marked as placeholders.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href="#leadership" class="text-sm font-bold text-plp-green hover:text-plp-gold inline-flex items-center gap-1.5 transition-colors">
+                  Meet the Leadership
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+                <span class="text-gray-300">|</span>
+                <a href="#get-involved" class="text-sm font-bold text-plp-green hover:text-plp-gold inline-flex items-center gap-1.5 transition-colors">
+                  Public &amp; Membership Enquiries
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="bg-plp-surface border border-gray-200 rounded-2xl p-8">
+                <div class="flex items-center gap-4 mb-5">
+                  <div class="w-12 h-12 rounded-xl bg-plp-green text-plp-gold-light flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-plp-charcoal">Document Verification Note</h3>
+                    <p class="text-xs text-gray-500">Institutional Integrity Standard</p>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  In accordance with party review protocols, this website does <strong>not</strong> publish fabricated election promises, unconfirmed policy positions, or unverified leadership appointments.
+                </p>
+                <div class="bg-plp-gold-pale border border-plp-gold/40 rounded-lg p-3 text-xs text-plp-charcoal">
+                  <strong>Status:</strong> Historical policy themes and structural placeholders are displayed for review by the PLP National Executive.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Party Values Grid (8 Cards) -->
+      <div class="py-20 bg-plp-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-2">Foundational Principles</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-plp-green mb-4">Our Documented Party Values</h2>
+            <p class="text-gray-600 text-sm sm:text-base">Eight enduring principles reflecting the historical identity and institutional ethos of the People's Labour Party.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="values-grid">
+            <!-- Populated via JS for clean maintainability -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership Preview Section -->
+      <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-2">Executive Leadership</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-plp-green">Party Leadership Preview</h2>
+            </div>
+            <a href="#leadership" class="inline-flex items-center gap-2 text-sm font-bold text-plp-green hover:text-plp-gold transition-colors">
+              View Full Leadership Structure
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Prominent President Card -->
+            <div class="md:col-span-1 bg-plp-surface border-2 border-plp-gold/50 rounded-2xl overflow-hidden shadow-sm">
+              <div class="h-64 bg-plp-green/10 flex flex-col items-center justify-center p-6 text-center border-b border-gray-200 relative">
+                <span class="absolute top-3 right-3 px-2.5 py-1 bg-plp-green text-white text-[10px] font-bold uppercase tracking-wider rounded-full">Party President</span>
+                <svg class="w-20 h-20 text-plp-green/40 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span class="text-xs font-medium text-gray-500">Official Portrait Placeholder</span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-plp-green">Ricky Koneubau</h3>
+                <p class="text-sm font-semibold text-plp-gold mb-3">President, People's Labour Party</p>
+                <p class="text-sm text-gray-600 mb-4">Official biography and presidential statement placeholder pending final party secretariat approval.</p>
+                <a href="#leadership" class="text-xs font-bold text-plp-green uppercase tracking-wider hover:underline">Read Full Profile &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Executive Placeholders -->
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-64 bg-gray-100 flex flex-col items-center justify-center p-6 text-center border-b border-gray-200">
+                <svg class="w-16 h-16 text-gray-300 mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span class="text-xs font-medium text-gray-400">Portrait Placeholder</span>
+              </div>
+              <div class="p-6 flex-grow">
+                <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-semibold uppercase rounded mb-2">Placeholder</span>
+                <h3 class="text-lg font-bold text-plp-charcoal">Deputy President</h3>
+                <p class="text-sm text-gray-500 mt-1">Office holder name and profile pending official party confirmation.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-64 bg-gray-100 flex flex-col items-center justify-center p-6 text-center border-b border-gray-200">
+                <svg class="w-16 h-16 text-gray-300 mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span class="text-xs font-medium text-gray-400">Portrait Placeholder</span>
+              </div>
+              <div class="p-6 flex-grow">
+                <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-semibold uppercase rounded mb-2">Placeholder</span>
+                <h3 class="text-lg font-bold text-plp-charcoal">General Secretary</h3>
+                <p class="text-sm text-gray-500 mt-1">Office holder name and secretariat profile pending official confirmation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Policy Themes Preview Grid -->
+      <div class="py-20 bg-plp-surface border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-2">Policy Themes</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-plp-green">Historical Policy Focus Areas</h2>
+            </div>
+            <a href="#policies" class="inline-flex items-center gap-2 text-sm font-bold text-plp-green hover:text-plp-gold">
+              Open Policy Portal
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+          </div>
+          <div class="mb-10 bg-plp-gold-pale border-l-4 border-plp-gold px-4 py-3 rounded-r-lg text-sm text-plp-charcoal">
+            <strong>Notice:</strong> Historical / Provisional Themes — Subject to Formal Party Approval. These areas represent past thematic focus and do not constitute final 2027 election commitments.
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="home-policy-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest News Section -->
+      <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-2">News &amp; Updates</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-plp-green">Latest Releases</h2>
+              <p class="text-xs text-gray-500 mt-1">Sample layout placeholders — no fabricated party announcements.</p>
+            </div>
+            <a href="#news" class="text-sm font-bold text-plp-green hover:text-plp-gold">View All News &rarr;</a>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8" id="home-news-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Media Gallery Preview Strip -->
+      <div class="py-16 bg-plp-surface border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-plp-gold block mb-1">Visual Archive</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-plp-green">Papua New Guinea Media Strip</h2>
+            </div>
+            <a href="#gallery" class="text-sm font-bold text-plp-green hover:text-plp-gold">Open Full Gallery &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="home-gallery-strip">
+            <!-- Populated via JS -->
+          </div>
+          <p class="text-[11px] text-gray-500 mt-4">Note: Photographs shown are illustrative public-domain/stock images representing Papua New Guinea landscapes, agriculture, and communities — not PLP event photographs.</p>
+        </div>
+      </div>
+
+      <!-- Get Involved Callout Banner -->
+      <div class="bg-plp-green py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center text-white">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light block mb-3">Public Engagement</span>
+          <h2 class="text-2xl sm:text-4xl font-bold mb-4">Enquire About Official Information &amp; Membership</h2>
+          <p class="text-gray-200 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+            Access institutional documents, submit general public enquiries, or express interest in party membership and provincial coordination ahead of 2027.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#get-involved" class="px-7 py-3.5 bg-plp-gold-light text-plp-green-dark font-bold text-sm rounded-lg hover:bg-plp-gold transition-colors">Get Involved</a>
+            <a href="#contact" class="px-7 py-3.5 bg-transparent border border-white/50 text-white font-semibold text-sm rounded-lg hover:bg-white/10 transition-colors">Contact Secretariat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: ABOUT PLP
+         ============================================================ -->
+    <section id="view-about" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Institutional Profile</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">About the People's Labour Party</h1>
+          <p class="text-gray-200 max-w-2xl text-base">History, institutional mission, foundational values, and political philosophy of the People's Labour Party of Papua New Guinea.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Intro & Pillars -->
+        <div class="grid lg:grid-cols-3 gap-8 mb-16">
+          <div class="bg-plp-surface border border-gray-200 rounded-2xl p-7">
+            <div class="w-10 h-10 rounded-lg bg-plp-green text-plp-gold-light flex items-center justify-center font-bold mb-4">V</div>
+            <h2 class="text-xl font-bold text-plp-green mb-3">Vision</h2>
+            <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Official party Vision statement to be inserted upon formal ratification by the PLP National Executive.]</p>
+          </div>
+          <div class="bg-plp-surface border border-gray-200 rounded-2xl p-7">
+            <div class="w-10 h-10 rounded-lg bg-plp-green text-plp-gold-light flex items-center justify-center font-bold mb-4">M</div>
+            <h2 class="text-xl font-bold text-plp-green mb-3">Mission</h2>
+            <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Official party Mission statement outlining institutional purpose and governance principles pending confirmation.]</p>
+          </div>
+          <div class="bg-plp-surface border border-gray-200 rounded-2xl p-7">
+            <div class="w-10 h-10 rounded-lg bg-plp-gold text-plp-green-dark flex items-center justify-center font-bold mb-4">★</div>
+            <h2 class="text-xl font-bold text-plp-green mb-3">Party Motto</h2>
+            <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Official registered motto to be inserted from the party constitution.]</p>
+          </div>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-plp-gold">Historical Record</span>
+            <h2 class="text-3xl font-bold text-plp-green mt-2">Party History &amp; Election Timeline</h2>
+            <p class="text-sm text-gray-500 mt-2">No dates, achievements, or results are fabricated. Official records will populate these milestones upon verification.</p>
+          </div>
+
+          <div class="relative border-l-2 border-plp-gold/60 pl-8 space-y-10 ml-3">
+            <div class="relative">
+              <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-plp-green border-4 border-white shadow"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-plp-gold">[Year Placeholder]</span>
+              <h3 class="text-xl font-bold text-plp-charcoal mt-1">Founding History &amp; Registration</h3>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Placeholder for the official founding history of the People's Labour Party, key constitutional milestones, and registration details under the Organic Law on the Integrity of Political Parties and Candidates (OLIPPAC).</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-plp-green border-4 border-white shadow"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-plp-gold">[Period Placeholder]</span>
+              <h3 class="text-xl font-bold text-plp-charcoal mt-1">Historical Achievements &amp; Parliamentary Participation</h3>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Placeholder for verified legislative contributions, public service initiatives, and institutional milestones from previous parliamentary terms.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-plp-green border-4 border-white shadow"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-plp-gold">[Election Years Placeholder]</span>
+              <h3 class="text-xl font-bold text-plp-charcoal mt-1">Previous Election Participation</h3>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Placeholder for officially verified candidate numbers, contested electorates, and electoral records from previous PNG National General Elections.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-plp-gold border-4 border-white shadow"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-plp-green">2026 &ndash; 2027</span>
+              <h3 class="text-xl font-bold text-plp-charcoal mt-1">Preparation for the 2027 National General Election</h3>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Modernisation of institutional communications, policy review processes, and nationwide organisational readiness ahead of the 2027 National General Election.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: LEADERSHIP
+         ============================================================ -->
+    <section id="view-leadership" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Governance</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Party Leadership</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Executive leadership and institutional governance structure of the People's Labour Party.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Prominent Presidential Profile -->
+        <div class="bg-plp-surface border-2 border-plp-gold/50 rounded-3xl overflow-hidden shadow-sm mb-16">
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-plp-green/10 flex flex-col items-center justify-center p-10 text-center border-b lg:border-b-0 lg:border-r border-gray-200">
+              <div class="w-40 h-40 rounded-full bg-white border-4 border-plp-gold/40 flex items-center justify-center shadow-inner mb-4">
+                <svg class="w-24 h-24 text-plp-green/40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Official Portrait Placeholder</span>
+              <span class="text-[11px] text-gray-400 mt-1">High-res portrait to be supplied</span>
+            </div>
+            <div class="lg:col-span-8 p-8 sm:p-10">
+              <span class="inline-block px-3 py-1 bg-plp-green text-plp-gold-light text-xs font-bold uppercase tracking-wider rounded-full mb-4">Office of the President</span>
+              <h2 class="text-3xl font-bold text-plp-green mb-1">Ricky Koneubau</h2>
+              <p class="text-base font-semibold text-plp-gold mb-6">President, People's Labour Party</p>
+              
+              <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
+                <div>
+                  <h3 class="font-bold text-plp-charcoal uppercase text-xs tracking-wider mb-1">Official Biography</h3>
+                  <p>[Placeholder: Approved official biography for President Ricky Koneubau detailing professional background, public service, and party leadership.]</p>
+                </div>
+                <div>
+                  <h3 class="font-bold text-plp-charcoal uppercase text-xs tracking-wider mb-1">Leadership Statement</h3>
+                  <p class="italic text-gray-600">"[Placeholder: Official presidential statement to party members and the people of Papua New Guinea ahead of the 2027 National General Election.]"</p>
+                </div>
+                <div>
+                  <h3 class="font-bold text-plp-charcoal uppercase text-xs tracking-wider mb-1">Official Responsibilities</h3>
+                  <ul class="list-disc list-inside text-gray-600 space-y-1">
+                    <li>Chairing National Executive meetings and party conventions [placeholder confirmation]</li>
+                    <li>Oversight of institutional governance and constitutional compliance</li>
+                    <li>Official representation of the People's Labour Party in national forums</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive & Provincial Placeholders -->
+        <h2 class="text-2xl font-bold text-plp-green mb-6">National Executive &amp; Provincial Structure</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards -->
+          <div class="border border-gray-200 rounded-2xl p-6 bg-white">
+            <span class="px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded">Placeholder</span>
+            <h3 class="text-lg font-bold text-plp-charcoal mt-3">Deputy President</h3>
+            <p class="text-sm text-gray-500 mt-2">Name, portrait, and official biography to be updated upon confirmed party appointment.</p>
+          </div>
+          <div class="border border-gray-200 rounded-2xl p-6 bg-white">
+            <span class="px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded">Placeholder</span>
+            <h3 class="text-lg font-bold text-plp-charcoal mt-3">General Secretary</h3>
+            <p class="text-sm text-gray-500 mt-2">Responsible for party administration, membership records, and official communications. Name pending confirmation.</p>
+          </div>
+          <div class="border border-gray-200 rounded-2xl p-6 bg-white">
+            <span class="px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded">Placeholder</span>
+            <h3 class="text-lg font-bold text-plp-charcoal mt-3">National Treasurer</h3>
+            <p class="text-sm text-gray-500 mt-2">Responsible for financial governance and statutory reporting. Name pending confirmation.</p>
+          </div>
+          <div class="border border-gray-200 rounded-2xl p-6 bg-white">
+            <span class="px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded">Placeholder</span>
+            <h3 class="text-lg font-bold text-plp-charcoal mt-3">National Executive Committee</h3>
+            <p class="text-sm text-gray-500 mt-2">Listing of elected committee members representing regional and thematic portfolios pending ratification.</p>
+          </div>
+          <div class="border border-gray-200 rounded-2xl p-6 bg-white sm:col-span-2">
+            <span class="px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded">Placeholder</span>
+            <h3 class="text-lg font-bold text-plp-charcoal mt-3">Provincial Party Representatives</h3>
+            <p class="text-sm text-gray-500 mt-2">Directory of authorised provincial coordinators across Papua New Guinea's 22 provinces (including NCD and ARoB) to be published upon formal appointment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: OUR POLICIES
+         ============================================================ -->
+    <section id="view-policies" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Policy Portal</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Our Policies</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Explore historical and provisional policy themes under review for the 2027 National General Election.</p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <!-- Clear Disclaimer Banner -->
+        <div class="bg-plp-gold-pale border border-plp-gold rounded-2xl p-5 mb-10 flex items-start gap-4">
+          <svg class="w-6 h-6 text-plp-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <div class="text-sm text-plp-charcoal">
+            <strong class="block mb-1">Important Notice: Historical &amp; Provisional Policy Themes</strong>
+            The sections below reflect historical thematic priorities and are provisional pending formal approval and publication of the official 2027 PLP Policy Platform. Only officially endorsed PDF documents represent definitive party positions.
+          </div>
+        </div>
+
+        <!-- Accordion Portal -->
+        <div class="space-y-4" id="policy-accordion">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Future Downloads Placeholder -->
+        <div class="mt-14 bg-plp-surface border border-gray-200 rounded-2xl p-8">
+          <h2 class="text-xl font-bold text-plp-green mb-2">Official Policy Publications (PDF Downloads)</h2>
+          <p class="text-sm text-gray-600 mb-6">When ratified, official policy papers and the 2027 Manifesto will be available here for public download.</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-plp-charcoal">2027 Official Policy Platform</div>
+                <div class="text-xs text-gray-400">PDF &bull; Pending Approval</div>
+              </div>
+              <button disabled class="px-3 py-1.5 bg-gray-100 text-gray-400 text-xs font-semibold rounded-lg cursor-not-allowed">Coming Soon</button>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-plp-charcoal">Party Constitution Summary</div>
+                <div class="text-xs text-gray-400">PDF &bull; Pending Upload</div>
+              </div>
+              <button disabled class="px-3 py-1.5 bg-gray-100 text-gray-400 text-xs font-semibold rounded-lg cursor-not-allowed">Coming Soon</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 5: NEWS & UPDATES
+         ============================================================ -->
+    <section id="view-news" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Public Information</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">News &amp; Updates</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Official media releases, institutional updates, and community notices. (Layout placeholders shown.)</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <!-- Search & Category Filter -->
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-10">
+          <div class="flex flex-wrap gap-2" id="news-filters">
+            <button data-cat="All" class="news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-green text-white">All</button>
+            <button data-cat="Party Updates" class="news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Party Updates</button>
+            <button data-cat="Community" class="news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Community</button>
+            <button data-cat="Media Releases" class="news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Media Releases</button>
+          </div>
+          <div class="relative w-full md:w-72">
+            <input type="text" id="news-search" placeholder="Search placeholder articles..." class="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div id="news-list-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 6: MEDIA GALLERY
+         ============================================================ -->
+    <section id="view-gallery" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Multimedia</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Media Gallery</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Curated Papua New Guinea visual archive demonstrating the layout for official party events, leadership appearances, and videos.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="mb-6 text-xs text-gray-500 bg-plp-surface border border-gray-200 rounded-lg px-4 py-3">
+          <strong>Image Attribution Note:</strong> All images below are sourced from Wikimedia Commons / Unsplash representing Papua New Guinea landscapes, agriculture, and markets. They do <em>not</em> depict actual PLP events or members.
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-8" id="gallery-filters">
+          <button data-gcat="All" class="gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-green text-white">All</button>
+          <button data-gcat="Party Events" class="gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Party Events</button>
+          <button data-gcat="Leadership" class="gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Leadership</button>
+          <button data-gcat="Community" class="gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Community</button>
+          <button data-gcat="Videos" class="gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200">Videos</button>
+        </div>
+
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 7: GET INVOLVED
+         ============================================================ -->
+    <section id="view-get-involved" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Participation</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Get Involved</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Information for citizens interested in party membership, volunteer coordination, and provincial enquiries.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-plp-surface border border-gray-200 rounded-2xl p-6">
+              <h2 class="text-xl font-bold text-plp-green mb-2">Party Membership Information</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Official membership criteria, constitution summary, and registration procedures to be published by the General Secretary.]</p>
+            </div>
+            <div class="bg-plp-surface border border-gray-200 rounded-2xl p-6">
+              <h2 class="text-xl font-bold text-plp-green mb-2">Volunteer &amp; Community Support</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Information regarding community outreach volunteering and administrative support ahead of the 2027 National General Election.]</p>
+            </div>
+            <div class="bg-plp-surface border border-gray-200 rounded-2xl p-6">
+              <h2 class="text-xl font-bold text-plp-green mb-2">Provincial Contact Directory</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">[Placeholder: Contact details for official provincial coordinators across Highlands, Momase, Southern, and New Guinea Islands regions.]</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+              <h2 class="text-2xl font-bold text-plp-green mb-2">Membership &amp; General Enquiry Form</h2>
+              <p class="text-sm text-gray-500 mb-6">Please do not submit sensitive personal identification documents through this prototype form.</p>
+
+              <form id="involved-form" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="inv-name">Full Name *</label>
+                    <input type="text" id="inv-name" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="inv-email">Email Address *</label>
+                    <input type="email" id="inv-email" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="inv-province">Province</label>
+                    <input type="text" id="inv-province" placeholder="e.g., National Capital District" class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="inv-type">Enquiry Type</label>
+                    <select id="inv-type" class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green bg-white">
+                      <option>General Public Enquiry</option>
+                      <option>Membership Information</option>
+                      <option>Volunteer Interest</option>
+                      <option>Media Request</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1" for="inv-msg">Message *</label>
+                  <textarea id="inv-msg" rows="4" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-3 bg-plp-green text-white font-bold text-sm rounded-lg hover:bg-plp-green-light transition-colors">Submit Enquiry</button>
+              </form>
+              <div id="involved-feedback" class="hidden mt-4 p-4 rounded-lg text-sm"></div>
+              <p class="text-xs text-gray-400 mt-4"><strong>Technical Note:</strong> Frontend validation is active. A secure backend integration is required before form submissions can be stored or delivered.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 8: CONTACT
+         ============================================================ -->
+    <section id="view-contact" class="page-view">
+      <div class="bg-plp-green-dark text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-plp-gold-light">Secretariat</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Contact PLP</h1>
+          <p class="text-gray-200 max-w-2xl text-base">Official contact channels for the People's Labour Party. (Placeholder details pending verification.)</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-plp-surface border border-gray-200 rounded-2xl p-6">
+              <h2 class="text-lg font-bold text-plp-green mb-4">Official Contact Details (Placeholders)</h2>
+              <div class="space-y-4 text-sm text-gray-700">
+                <div>
+                  <span class="block text-xs font-bold uppercase text-gray-400">Official Email</span>
+                  <span class="font-medium">[Official Email Placeholder — e.g., info@...]</span>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold uppercase text-gray-400">Telephone</span>
+                  <span class="font-medium">[Official Telephone Placeholder]</span>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold uppercase text-gray-400">Headquarters / Office Address</span>
+                  <span class="font-medium">[Official Office Address Placeholder, Port Moresby, Papua New Guinea]</span>
+                </div>
+                <div class="pt-3 border-t border-gray-200">
+                  <span class="block text-xs font-bold uppercase text-gray-400 mb-2">Social Media Channels</span>
+                  <div class="flex gap-3">
+                    <span class="px-3 py-1 bg-white border border-gray-300 rounded text-xs font-semibold text-gray-600">Facebook [Placeholder]</span>
+                    <span class="px-3 py-1 bg-white border border-gray-300 rounded text-xs font-semibold text-gray-600">YouTube [Placeholder]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+              <h2 class="text-2xl font-bold text-plp-green mb-6">Send a Direct Message</h2>
+              <form id="contact-form" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="ct-name">Name *</label>
+                    <input type="text" id="ct-name" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1" for="ct-email">Email *</label>
+                    <input type="email" id="ct-email" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1" for="ct-subject">Subject *</label>
+                  <input type="text" id="ct-subject" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1" for="ct-msg">Message *</label>
+                  <textarea id="ct-msg" rows="5" required class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-plp-green"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-3 bg-plp-green text-white font-bold text-sm rounded-lg hover:bg-plp-green-light transition-colors">Send Message</button>
+              </form>
+              <div id="contact-feedback" class="hidden mt-4 p-4 rounded-lg text-sm"></div>
+              <p class="text-xs text-gray-400 mt-4"><strong>Technical Note:</strong> Client-side validation is enabled. Backend mail/database integration is required for live delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. INSTITUTIONAL FOOTER -->
+  <footer class="bg-plp-green-dark text-white border-t-4 border-plp-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-white rounded-lg p-1.5">
+              <svg class="h-9 w-auto" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M58 95 V50 C58 38 50 28 45 20 C52 24 58 30 60 37 C62 30 68 24 75 20 C70 28 62 38 62 50 V95 Z" fill="#0F4C28"/>
+                <path d="M60 4 C54 14 55 24 60 31 C65 24 66 14 60 4 Z" fill="#E0A82E"/>
+                <path d="M32 34 C30 47 38 58 53 64 V75 C39 67 27 55 26 34 Z" fill="#0F4C28"/>
+                <circle cx="43" cy="44" r="4.5" fill="#0F4C28"/>
+                <path d="M88 34 C90 47 82 58 67 64 V75 C81 67 93 55 94 34 Z" fill="#D49A2A"/>
+                <circle cx="77" cy="44" r="4.5" fill="#D49A2A"/>
+                <text x="60" y="131" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="36" fill="#0F4C28">PLP</text>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-base">People's Labour Party</div>
+              <div class="text-[10px] uppercase tracking-widest text-plp-gold-light">Papua New Guinea</div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-300 leading-relaxed">Official digital portal prototype ahead of the 2027 Papua New Guinea National General Election.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-plp-gold-light mb-4">Navigation</h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About PLP</a></li>
+            <li><a href="#leadership" class="hover:text-white transition-colors">Leadership</a></li>
+            <li><a href="#policies" class="hover:text-white transition-colors">Our Policies</a></li>
+          </ul>
+        </div>
+
+        <!-- More Links -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-plp-gold-light mb-4">Resources</h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li><a href="#news" class="hover:text-white transition-colors">News &amp; Updates</a></li>
+            <li><a href="#gallery" class="hover:text-white transition-colors">Media Gallery</a></li>
+            <li><a href="#get-involved" class="hover:text-white transition-colors">Get Involved</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact PLP</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Placeholders -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-plp-gold-light mb-4">Secretariat</h3>
+          <ul class="space-y-2 text-xs text-gray-300">
+            <li>Email: [Placeholder]</li>
+            <li>Phone: [Placeholder]</li>
+            <li>Address: [Port Moresby, PNG Placeholder]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/15 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <span>&copy; 2026 People's Labour Party of Papua New Guinea. All rights reserved.</span>
+        <button id="open-privacy-btn" class="hover:text-white underline">Privacy Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Article Viewer / Lightbox / Privacy -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button id="close-modal-btn" class="sticky top-3 float-right mr-3 mt-3 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 font-bold z-10" aria-label="Close modal">&times;</button>
+      <div id="modal-body" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- VANILLA JAVASCRIPT LOGIC -->
+  <script>
+    // 1. DATA STORES (No fabricated political promises, dates, or names)
+    const PARTY_VALUES = [
+      { title: 'Fairness', desc: 'Equitable treatment and impartial institutional standards for all citizens.' },
+      { title: 'Compassion', desc: 'Respecting human dignity and supporting vulnerable communities across PNG.' },
+      { title: 'Individual Freedom', desc: 'Upholding constitutional rights and personal liberties under the law.' },
+      { title: 'Responsibility', desc: 'Accountable stewardship in public office, community, and civic life.' },
+      { title: 'Democracy', desc: 'Commitment to free, transparent, and representative parliamentary governance.' },
+      { title: 'Equality', desc: 'Promoting equal opportunity regardless of province, gender, or background.' },
+      { title: 'Liberty', desc: 'Defending foundational freedoms enshrined in the PNG Constitution.' },
+      { title: 'Unity', desc: 'Fostering national cohesion across Papua New Guinea’s diverse cultures.' },
+    ];
+
+    const POLICY_THEMES = [
+      {
+        title: 'Agriculture and Rural Development',
+        tag: 'Historical / Provisional',
+        summary: 'Supporting rural livelihoods, smallholder farmers, and sustainable agricultural value chains across Papua New Guinea.',
+        details: 'Historical focus area pending formal 2027 party platform review. Final commitments regarding extension services, market access, and infrastructure will be published only after executive ratification.'
+      },
+      {
+        title: "Employment and Workers' Welfare",
+        tag: 'Historical / Provisional',
+        summary: 'Fair workplace conditions, skills development, and institutional dialogue between employers and workers.',
+        details: 'Provisional theme reflecting the party’s historical name and ethos. Specific legislative proposals remain subject to formal approval.'
+      },
+      {
+        title: 'Education',
+        tag: 'Historical / Provisional',
+        summary: 'Strengthening access to quality basic, secondary, vocational, and tertiary education nationwide.',
+        details: 'Placeholder for officially ratified education policy papers and sector priorities ahead of 2027.'
+      },
+      {
+        title: 'Health and Human Development',
+        tag: 'Historical / Provisional',
+        summary: 'Improving rural and urban healthcare delivery, maternal services, and community wellbeing.',
+        details: 'Placeholder for official health system strengthening positions once approved by the National Executive.'
+      },
+      {
+        title: 'Economic Development',
+        tag: 'Historical / Provisional',
+        summary: 'Broad-based, sustainable economic growth and prudent public financial management.',
+        details: 'Placeholder for confirmed economic and fiscal policy statements.'
+      },
+      {
+        title: 'Entrepreneurship and SMEs',
+        tag: 'Historical / Provisional',
+        summary: 'Enabling Papua New Guinean-owned small and medium enterprises to grow and create local jobs.',
+        details: 'Placeholder for officially endorsed SME support frameworks.'
+      },
+      {
+        title: 'Housing',
+        tag: 'Historical / Provisional',
+        summary: 'Addressing affordable and resilient housing challenges for working families.',
+        details: 'Placeholder for future housing policy documentation.'
+      },
+      {
+        title: 'Infrastructure and Community Development',
+        tag: 'Historical / Provisional',
+        summary: 'Reliable transport, energy, and digital connectivity to unite rural and urban communities.',
+        details: 'Placeholder for officially endorsed infrastructure priorities.'
+      }
+    ];
+
+    const NEWS_ARTICLES = [
+      {
+        id: 1,
+        featured: true,
+        category: 'Party Updates',
+        date: 'Date Placeholder',
+        title: '[Placeholder] Official Portal Launch for Institutional Review',
+        excerpt: 'Layout demonstration for a featured party announcement. Official media releases will replace this placeholder upon secretariat approval.',
+        content: 'This is a clearly marked placeholder article demonstrating the featured news layout. No actual party announcement is represented here. Official releases issued by the People’s Labour Party Secretariat will be published in this format.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Highlands_of_Papua_New_Guinea.jpg/960px-Highlands_of_Papua_New_Guinea.jpg'
+      },
+      {
+        id: 2,
+        featured: false,
+        category: 'Community',
+        date: 'Date Placeholder',
+        title: '[Placeholder] Community Engagement Update Layout',
+        excerpt: 'Sample card showing how provincial and community updates will appear with dates and imagery.',
+        content: 'Placeholder content for future community engagement reports. All published stories will be verified by party communications staff.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Port_Moresby_harbour.jpg/960px-Port_Moresby_harbour.jpg'
+      },
+      {
+        id: 3,
+        featured: false,
+        category: 'Media Releases',
+        date: 'Date Placeholder',
+        title: '[Placeholder] Policy Review Consultation Notice',
+        excerpt: 'Sample layout for formal media releases and policy consultation timelines ahead of 2027.',
+        content: 'Placeholder text for formal media releases. Verified PDF copies of releases may also be linked here in future.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Papua_New_Guinea_coffee_plantation.jpg/960px-Papua_New_Guinea_coffee_plantation.jpg'
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        cat: 'Community',
+        title: 'Papua New Guinea Highlands Landscape',
+        credit: 'Wikimedia Commons / Illustrative PNG Image',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Highlands_of_Papua_New_Guinea.jpg/960px-Highlands_of_Papua_New_Guinea.jpg'
+      },
+      {
+        cat: 'Party Events',
+        title: 'Port Moresby Harbour Vista',
+        credit: 'Wikimedia Commons / Illustrative PNG Image',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Port_Moresby_harbour.jpg/960px-Port_Moresby_harbour.jpg'
+      },
+      {
+        cat: 'Community',
+        title: 'Agriculture & Rural Farming Theme',
+        credit: 'Wikimedia Commons / Illustrative PNG Image',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Papua_New_Guinea_coffee_plantation.jpg/960px-Papua_New_Guinea_coffee_plantation.jpg'
+      },
+      {
+        cat: 'Leadership',
+        title: 'National Parliament House (PNG)',
+        credit: 'Wikimedia Commons / Illustrative PNG Image',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Parliament_House_Port_Moresby.jpg/960px-Parliament_House_Port_Moresby.jpg'
+      },
+      {
+        cat: 'Videos',
+        title: 'Video Archive Placeholder',
+        credit: 'Official video thumbnails to be added',
+        img: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=960&q=80',
+        isVideo: true
+      }
+    ];
+
+    const FALLBACK_IMG = 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=960&q=80';
+
+    // 2. SPA ROUTING
+    const views = {
+      '#home': 'view-home',
+      '#about': 'view-about',
+      '#leadership': 'view-leadership',
+      '#policies': 'view-policies',
+      '#news': 'view-news',
+      '#gallery': 'view-gallery',
+      '#get-involved': 'view-get-involved',
+      '#contact': 'view-contact',
+    };
+
+    function navigate() {
+      const hash = views[window.location.hash] ? window.location.hash : '#home';
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(views[hash]);
+      if (target) target.classList.add('active');
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === hash);
+      });
+
+      // Close mobile menu
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', navigate);
+
+    // 3. MOBILE MENU TOGGLE
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      document.getElementById('menu-icon-open').classList.toggle('hidden', isHidden);
+      document.getElementById('menu-icon-close').classList.toggle('hidden', !isHidden);
+    });
+
+    // 4. RENDER DYNAMIC SECTIONS
+    function renderValues() {
+      const container = document.getElementById('values-grid');
+      container.innerHTML = PARTY_VALUES.map(v => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-6 hover:border-plp-gold hover:shadow-md transition-all">
+          <div class="w-10 h-10 rounded-lg bg-plp-green/10 text-plp-green flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-plp-green mb-2">${v.title}</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">${v.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderHomePolicies() {
+      const container = document.getElementById('home-policy-grid');
+      container.innerHTML = POLICY_THEMES.slice(0, 6).map(p => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:border-plp-green transition-colors">
+          <div>
+            <span class="inline-block px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase tracking-wider rounded mb-3">${p.tag}</span>
+            <h3 class="text-lg font-bold text-plp-green mb-2">${p.title}</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">${p.summary}</p>
+          </div>
+          <a href="#policies" class="text-xs font-bold text-plp-green hover:text-plp-gold uppercase tracking-wider">Review Theme &rarr;</a>
+        </div>
+      `).join('');
+    }
+
+    function renderPolicyAccordion() {
+      const container = document.getElementById('policy-accordion');
+      container.innerHTML = POLICY_THEMES.map((p, idx) => `
+        <div class="accordion-item ${idx === 0 ? 'open' : ''} border border-gray-200 rounded-2xl bg-white overflow-hidden">
+          <button type="button" class="accordion-btn w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-plp-surface transition-colors">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-plp-gold-pale text-plp-charcoal text-[10px] font-bold uppercase rounded mb-1">${p.tag}</span>
+              <h3 class="text-lg font-bold text-plp-green">${p.title}</h3>
+            </div>
+            <svg class="accordion-icon w-5 h-5 text-plp-green transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content px-5 sm:px-6 ${idx === 0 ? 'pb-6' : ''}">
+            <div class="pt-2 border-t border-gray-100 text-sm text-gray-600 space-y-2">
+              <p><strong>Overview:</strong> ${p.summary}</p>
+              <p>${p.details}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          item.querySelector('.accordion-content').classList.toggle('pb-6', !isOpen);
+        });
+      });
+    }
+
+    function renderHomeNews() {
+      const container = document.getElementById('home-news-grid');
+      const featured = NEWS_ARTICLES[0];
+      const others = NEWS_ARTICLES.slice(1);
+      container.innerHTML = `
+        <div class="lg:col-span-7 bg-plp-surface border border-gray-200 rounded-2xl overflow-hidden flex flex-col">
+          <img src="${featured.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${featured.title}" class="h-64 w-full object-cover" loading="lazy"/>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                <span class="font-bold text-plp-green uppercase">${featured.category}</span>
+                <span>&bull;</span>
+                <span>${featured.date}</span>
+              </div>
+              <h3 class="text-2xl font-bold text-plp-charcoal mb-3">${featured.title}</h3>
+              <p class="text-sm text-gray-600 mb-4">${featured.excerpt}</p>
+            </div>
+            <button onclick="openArticleModal(${featured.id})" class="self-start text-sm font-bold text-plp-green hover:text-plp-gold">Read More &rarr;</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          ${others.map(a => `
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col justify-between hover:border-plp-gold transition-colors">
+              <div>
+                <div class="text-xs text-gray-500 mb-1"><span class="font-bold text-plp-green uppercase">${a.category}</span> &bull; ${a.date}</div>
+                <h3 class="text-base font-bold text-plp-charcoal mb-2">${a.title}</h3>
+                <p class="text-xs text-gray-600 mb-3">${a.excerpt}</p>
+              </div>
+              <button onclick="openArticleModal(${a.id})" class="self-start text-xs font-bold text-plp-green hover:text-plp-gold">Read More &rarr;</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderNewsList(filterCat = 'All', query = '') {
+      const container = document.getElementById('news-list-container');
+      const filtered = NEWS_ARTICLES.filter(a => {
+        const matchCat = filterCat === 'All' || a.category === filterCat;
+        const matchQ = a.title.toLowerCase().includes(query.toLowerCase()) || a.excerpt.toLowerCase().includes(query.toLowerCase());
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        container.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">No placeholder articles match your search.</p>`;
+        return;
+      }
+      container.innerHTML = filtered.map(a => `
+        <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col shadow-sm">
+          <img src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${a.title}" class="h-48 w-full object-cover" loading="lazy"/>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-gray-500 mb-2"><span class="font-bold text-plp-green uppercase">${a.category}</span> &bull; ${a.date}</div>
+              <h3 class="text-lg font-bold text-plp-charcoal mb-2">${a.title}</h3>
+              <p class="text-sm text-gray-600 mb-4">${a.excerpt}</p>
+            </div>
+            <button onclick="openArticleModal(${a.id})" class="self-start text-xs font-bold text-plp-green hover:text-plp-gold uppercase tracking-wider">Read More &rarr;</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGallery(filterCat = 'All') {
+      const container = document.getElementById('gallery-grid');
+      const items = filterCat === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === filterCat);
+      container.innerHTML = items.map((g, i) => `
+        <button type="button" onclick="openLightbox(${GALLERY_ITEMS.indexOf(g)})" class="group text-left rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-md transition-all">
+          <div class="relative h-56 overflow-hidden bg-gray-100">
+            <img src="${g.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy"/>
+            ${g.isVideo ? `<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-plp-green font-bold pl-1">&#9658;</div></div>` : ''}
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-bold uppercase text-plp-gold tracking-wider">${g.cat}</span>
+            <h3 class="text-sm font-bold text-plp-charcoal mt-0.5">${g.title}</h3>
+            <p class="text-[11px] text-gray-400 mt-1">${g.credit}</p>
+          </div>
+        </button>
+      `).join('');
+
+      // Home strip
+      document.getElementById('home-gallery-strip').innerHTML = GALLERY_ITEMS.slice(0, 4).map((g, idx) => `
+        <button type="button" onclick="openLightbox(${idx})" class="rounded-xl overflow-hidden h-36 sm:h-44 relative group border border-gray-200">
+          <img src="${g.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy"/>
+        </button>
+      `).join('');
+    }
+
+    // 5. MODAL HELPERS
+    const modal = document.getElementById('app-modal');
+    const modalBody = document.getElementById('modal-body');
+
+    function openModal(html) {
+      modalBody.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    window.openArticleModal = function(id) {
+      const a = NEWS_ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      openModal(`
+        <img src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${a.title}" class="w-full h-56 object-cover rounded-xl mb-5"/>
+        <div class="text-xs text-gray-500 mb-2"><span class="font-bold text-plp-green uppercase">${a.category}</span> &bull; ${a.date}</div>
+        <h2 class="text-2xl font-bold text-plp-green mb-4">${a.title}</h2>
+        <p class="text-sm text-gray-700 leading-relaxed mb-6">${a.content}</p>
+        <div class="pt-4 border-t border-gray-200 flex items-center justify-between text-xs text-gray-500">
+          <span>Share placeholder: Facebook &bull; X &bull; Copy Link</span>
+          <button onclick="closeModal()" class="font-bold text-plp-green hover:underline">Close</button>
+        </div>
+      `);
+    };
+
+    window.openLightbox = function(idx) {
+      const g = GALLERY_ITEMS[idx];
+      if (!g) return;
+      openModal(`
+        <img src="${g.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${g.title}" class="w-full max-h-[60vh] object-contain rounded-xl bg-gray-100 mb-4"/>
+        <span class="text-xs font-bold uppercase text-plp-gold">${g.cat}</span>
+        <h3 class="text-lg font-bold text-plp-charcoal">${g.title}</h3>
+        <p class="text-xs text-gray-500 mt-1">${g.credit}</p>
+      `);
+    };
+
+    document.getElementById('open-privacy-btn').addEventListener('click', () => {
+      openModal(`
+        <h2 class="text-2xl font-bold text-plp-green mb-4">Privacy Policy (Placeholder)</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-3">This prototype does not store, transmit, or share personal information with any external server. Before launching publicly, the People's Labour Party will publish an official Privacy Policy detailing data collection, security, and retention standards in accordance with Papua New Guinea laws.</p>
+        <p class="text-xs text-gray-400">Draft institutional placeholder &bull; 2026.</p>
+      `);
+    });
+
+    // 6. FORM VALIDATION HANDLERS
+    function setupForm(formId, feedbackId) {
+      document.getElementById(formId).addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const fb = document.getElementById(feedbackId);
+        if (!form.checkValidity()) {
+          fb.className = 'mt-4 p-4 rounded-lg text-sm bg-red-50 border border-red-200 text-red-700';
+          fb.textContent = 'Please complete all required fields (*) with valid information.';
+          fb.classList.remove('hidden');
+          return;
+        }
+        fb.className = 'mt-4 p-4 rounded-lg text-sm bg-plp-gold-pale border border-plp-gold text-plp-charcoal';
+        fb.innerHTML = '<strong>Validation Passed (Demo Mode):</strong> Your message is formatted properly, but backend integration is required before submissions can be stored or delivered.';
+        fb.classList.remove('hidden');
+        form.reset();
+      });
+    }
+
+    // 7. FILTER EVENTS
+    document.querySelectorAll('.news-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-filter-btn').forEach(b => {
+          b.className = 'news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200';
+        });
+        btn.className = 'news-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-green text-white';
+        renderNewsList(btn.dataset.cat, document.getElementById('news-search').value);
+      });
+    });
+
+    document.getElementById('news-search').addEventListener('input', (e) => {
+      const activeCat = document.querySelector('.news-filter-btn.bg-plp-green')?.dataset.cat || 'All';
+      renderNewsList(activeCat, e.target.value);
+    });
+
+    document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+          b.className = 'gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-surface text-gray-700 hover:bg-gray-200';
+        });
+        btn.className = 'gallery-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-plp-green text-white';
+        renderGallery(btn.dataset.gcat);
+      });
+    });
+
+    // INITIALIZE APP
+    renderValues();
+    renderHomePolicies();
+    renderPolicyAccordion();
+    renderHomeNews();
+    renderNewsList();
+    renderGallery();
+    setupForm('involved-form', 'involved-feedback');
+    setupForm('contact-form', 'contact-feedback');
+    navigate();
+  </script>
+</body>
+</html>
